@@ -28,10 +28,11 @@ jobs:
         run: |
           corepack enable
           corepack prepare yarn@4.18.0 --activate
-      - uses: calcit-lang/setup-calcit@4a5130ea981278fd4f624f2c2cf64e6776742c01 # v1.5.1
+      - uses: calcit-lang/setup-calcit@aab12ef8046e89eeb59e1b1d78b3b84c5fde903d # v1.5.2
         with:
           tools: calcit,caps
-          caps-version: "0.1.1"
+          caps-version: "0.1.2"
+          deps-file: deps.cirru
       - name: Install immutable dependencies
         run: |
           set -euo pipefail
@@ -91,7 +92,7 @@ jobs:
       - name: Upload and publicly verify frontend
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.production.outputs.current == 'true'
         timeout-minutes: 10
-        uses: worktools/cos-upload-action@06d6027dcca6413c5936e04a9b6e9f0d5ef71ba0 # v1.2.0
+        uses: worktools/cos-upload-action@8c4f3d09a4478b0d4c8698ffb94759b41831cba8 # v1.3.0
         with:
           source-dir: dist
           bucket: ${{ secrets.COS_BUCKET }}

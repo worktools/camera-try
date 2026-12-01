@@ -8,7 +8,7 @@ Thanks to https://codepen.io/harunpehlivan/pen/xerNpj .
 
 ### Workflow
 
-使用正式 Calcit / `@calcit/procs` 0.52.0、Node 24 和 Yarn 4.18.0。升级后重新安装依赖并刷新。正式依赖为 Respo 0.20.3、UI 0.16.9、JS FFI 0.2.29 和 Router 0.12.21。
+使用正式 Calcit / `@calcit/procs` 0.53.0、Node 24 和 Yarn 4.18.0。升级后重新安装依赖并刷新。正式依赖为 Respo 0.20.5、UI 0.16.11、JS FFI 0.2.31 和 Router 0.12.23。
 
 页面为没有业务事件的相机页面声明空操作 Enum，并显式绑定 Respo 的 dispatch 类型槽，
 不使用 Dynamic 或放宽门禁。相机 JS、原三项测试、实际 `hud!`、音频关闭、镜像视频、
@@ -27,7 +27,7 @@ MediaStream and Promise inside `camera.mjs`; Calcit checks its member shape and
 uses js-ffi's existing DOM boundary instead of pretending opaque values are typed.
 
 `VITE_BASE_URL` selects frontend asset URLs; local builds remain relative. CI
-uses one prefix for building, COS upload and released v1.2.0's built-in HTML
+uses one prefix for building, COS upload and released v1.3.0's built-in HTML
 reference and public upload verification.
 PR builds use relative URLs and retain a three-day frontend artifact for local
 acceptance, without deploy secrets or COS upload. Uploads and server deployment run only on main pushes. Runs
